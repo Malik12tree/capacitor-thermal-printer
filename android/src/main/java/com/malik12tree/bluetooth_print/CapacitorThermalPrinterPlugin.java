@@ -461,7 +461,7 @@ public class CapacitorThermalPrinterPlugin extends Plugin implements PrinterObse
     public void image(PluginCall call) {
         String image = call.getString("image");
 
-        bitmapSetting.setBmpPrintMode(BmpPrintMode.MODE_SINGLE_COLOR);
+        bitmapSetting.setBmpPrintMode(BmpPrintMode.MODE_SINGLE_FAST);
 
         try {
             if (image != null) {
