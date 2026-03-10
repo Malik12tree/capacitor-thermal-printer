@@ -126,8 +126,7 @@ public class CapacitorThermalPrinterPlugin extends Plugin implements PrinterObse
             } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
                 notifyListeners("discoveryFinish", null);
                 mBluetoothAdapter.cancelDiscovery();
-                getContext().unregisterReceiver(mBluetoothReceiver);
-                mRegistered = false;
+                unregisterBluetoothReceiver();
             }
         }
     }
@@ -156,10 +155,24 @@ public class CapacitorThermalPrinterPlugin extends Plugin implements PrinterObse
     protected void handleOnDestroy() {
         super.handleOnDestroy();
 
-        getContext().unregisterReceiver(mBluetoothReceiver);
-        mRegistered = false;
+        unregisterBluetoothReceiver();
 
         PrinterObserverManager.getInstance().remove(this);
+    }
+
+    private void unregisterBluetoothReceiver() {
+        if (mBluetoothReceiver == null) {
+            mRegistered = false;
+            return;
+        }
+
+        try {
+            getContext().unregisterReceiver(mBluetoothReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
+
+        mBluetoothReceiver = null;
+        mRegistered = false;
     }
 
     @PluginMethod
